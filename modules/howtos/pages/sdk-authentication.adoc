@@ -41,17 +41,54 @@ include::{cb_server_version}@sdk:shared:partial$auth-overview.adoc[tag=rbac]
 include::{cb_server_version}@sdk:shared:partial$auth-overview.adoc[tag=cert-auth]
 
 
-////
-== Authenticating a Scala Client by Certificate
+== Authenticating a C Client by Certificate
 
-For sample procedures whereby certificates can be generated and deployed, see xref:{version-common}@server:manage:manage-security/manage-certificates.adoc[Manage Certificates].
-The rest of this document assumes that the processes there, or something similar, have been followed.
-That is, a cluster certificate has been created and installed on the server, a client certificate has been created, and it is stored in a JVM keystore along with the cluster's certificate.
+To learn how to generate and deploy certificates, see xref:{version-server}@server:manage:manage-security/manage-certificates.adoc[Manage Certificates].
+The rest of this section assumes that you have followed those processes, or something similar.
 
-[source,scala]
+Certificate authentication needs a TLS connection, so start the connection string with `couchbases://`.
+Then set the path of each of these PEM files in the connection string:
+
+[cols="1,3"]
+|===
+| Option | File
+
+| `certpath`
+| The client certificate.
+If the file holds a certificate chain, put the client certificate first.
+
+| `keypath`
+| The private key for the client certificate.
+
+| `truststorepath`
+| The cluster's root certificate.
+Leave this option out if a well-known Certificate Authority (CA) issued the cluster's certificate.
+|===
+
+[source,c]
 ----
-include::example$Auth.scala[tag=auth,indent=0]
+const char *connection_string = "couchbases://your-ip"
+                                "?certpath=/path/to/client-cert.pem"
+                                "&keypath=/path/to/client-key.pem"
+                                "&truststorepath=/path/to/ca-cert.pem";
+
+lcb_CREATEOPTS *create_options = NULL;
+lcb_createopts_create(&create_options, LCB_TYPE_CLUSTER);
+lcb_createopts_connstr(create_options, connection_string, strlen(connection_string));
+
+lcb_INSTANCE *instance = NULL;
+lcb_STATUS rc = lcb_create(&instance, create_options);
+lcb_createopts_destroy(create_options);
+if (rc == LCB_SUCCESS) {
+    rc = lcb_connect(instance);
+}
+if (rc == LCB_SUCCESS) {
+    lcb_wait(instance, LCB_WAIT_DEFAULT);
+    rc = lcb_get_bootstrap_status(instance);
+}
+if (rc != LCB_SUCCESS) {
+    fprintf(stderr, "Unable to connect to the cluster: %s\n", lcb_strerror_short(rc));
+}
 ----
-////
 
 include::{cb_server_version}@sdk:shared:partial$auth-overview.adoc[tag=ldap]
