@@ -121,6 +121,12 @@ If index-maintenance is running behind, the query waits for it to catch up.
 
 For SQL++, the default consistency is `not_bounded`.
 ////
+
+In the C SDK, set `not_bounded`, `request_plus`, or `statement_plus` with `lcb_cmdquery_consistency()`, which takes `LCB_QUERY_CONSISTENCY_NONE`, `LCB_QUERY_CONSISTENCY_REQUEST`, or `LCB_QUERY_CONSISTENCY_STATEMENT`.
+For `at_plus`, call `lcb_cmdquery_consistency_token_for_keyspace()` instead, and pass it the bucket name and the mutation token from the result of your write.
+Call it once for each write that the query waits for.
+Use either function, not both.
+
 Consider the following snippet:
 
 [source,csharp]
