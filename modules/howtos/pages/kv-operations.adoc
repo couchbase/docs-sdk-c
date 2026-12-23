@@ -171,6 +171,8 @@ If there is no document with that key, the status is `LCB_ERR_DOCUMENT_NOT_FOUND
 include::example$insert-upsert.cc[tag=remove-callback]
 ----
 
+See the {lcb_doc_src_link}/modules/howtos/examples/insert-upsert.cc[code sample^] for use in context.
+
 To remove the document only if it has not changed since you last fetched it, set its CAS value with `lcb_cmdremove_cas`.
 If the document has changed, the status is `LCB_ERR_CAS_MISMATCH`.
 
