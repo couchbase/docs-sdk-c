@@ -45,6 +45,8 @@ include::{cb_server_version}@sdk:shared:partial$auth-overview.adoc[tag=cert-auth
 
 To learn how to generate and deploy certificates, see xref:{version-server}@server:manage:manage-security/manage-certificates.adoc[Manage Certificates].
 The rest of this section assumes that you have followed those processes, or something similar.
+Client certificate handling must also be enabled on the cluster.
+See xref:{version-server}@server:manage:manage-security/enable-client-certificate-handling.adoc[Enable Client-Certificate Handling].
 
 Certificate authentication needs a TLS connection, so start the connection string with `couchbases://`.
 Then set the path of each of these PEM files in the connection string:
@@ -62,7 +64,7 @@ If the file holds a certificate chain, put the client certificate first.
 
 | `truststorepath`
 | The cluster's root certificate.
-Leave this option out if a well-known Certificate Authority (CA) issued the cluster's certificate.
+The SDK already trusts well-known Certificate Authorities (CAs) and the Capella CA, so leave this option out if one of them issued the cluster's certificate.
 |===
 
 [source,c]
@@ -88,6 +90,9 @@ if (rc == LCB_SUCCESS) {
 }
 if (rc != LCB_SUCCESS) {
     fprintf(stderr, "Unable to connect to the cluster: %s\n", lcb_strerror_short(rc));
+    if (instance != NULL) {
+        lcb_destroy(instance);
+    }
 }
 ----
 
