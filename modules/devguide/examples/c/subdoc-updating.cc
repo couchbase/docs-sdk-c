@@ -236,6 +236,59 @@ main()
         lcb_wait(instance, LCB_WAIT_DEFAULT);
     }
 
+    {
+        // tag::xattr-write[]
+        std::string path{"audit.reviewed_by"};
+        std::string value{R"("jsmith")"}; // the value is JSON, so the string has quotes
+
+        lcb_SUBDOCSPECS *specs = nullptr;
+        check(lcb_subdocspecs_create(&specs, 1), "create SUBDOC operations container");
+        check(lcb_subdocspecs_dict_upsert(specs, 0,
+                        LCB_SUBDOCSPECS_F_XATTRPATH | LCB_SUBDOCSPECS_F_MKINTERMEDIATES,
+                        path.c_str(), path.size(), value.c_str(), value.size()),
+                "create DICT_UPSERT operation");
+        // end::xattr-write[]
+
+        SubdocResults results;
+        lcb_CMDSUBDOC *cmd = nullptr;
+        check(lcb_cmdsubdoc_create(&cmd), "create SUBDOC command");
+        check(lcb_cmdsubdoc_key(cmd, key.c_str(), key.size()), "assign ID to SUBDOC command");
+        check(lcb_cmdsubdoc_specs(cmd, specs), "assign operations to SUBDOC command");
+        check(lcb_subdoc(instance, &results, cmd), "schedule SUBDOC command");
+        check(lcb_cmdsubdoc_destroy(cmd), "destroy SUBDOC command");
+        check(lcb_subdocspecs_destroy(specs), "destroy SUBDOC operations");
+        lcb_wait(instance, LCB_WAIT_DEFAULT);
+        check(results.status, "status of SUBDOC operation");
+    }
+
+    // A lookup response has the same accessors as a mutation response, so the
+    // same callback can collect its results
+    lcb_install_callback(instance, LCB_CALLBACK_SDLOOKUP,
+            reinterpret_cast<lcb_RESPCALLBACK>(sdmutate_callback));
+
+    {
+        // tag::xattr-read[]
+        std::string path{"audit.reviewed_by"};
+
+        lcb_SUBDOCSPECS *specs = nullptr;
+        check(lcb_subdocspecs_create(&specs, 1), "create SUBDOC operations container");
+        check(lcb_subdocspecs_get(specs, 0, LCB_SUBDOCSPECS_F_XATTRPATH, path.c_str(), path.size()),
+                "create SUBDOC-GET operation");
+        // end::xattr-read[]
+
+        SubdocResults results;
+        lcb_CMDSUBDOC *cmd = nullptr;
+        check(lcb_cmdsubdoc_create(&cmd), "create SUBDOC command");
+        check(lcb_cmdsubdoc_key(cmd, key.c_str(), key.size()), "assign ID to SUBDOC command");
+        check(lcb_cmdsubdoc_specs(cmd, specs), "assign operations to SUBDOC command");
+        check(lcb_subdoc(instance, &results, cmd), "schedule SUBDOC command");
+        check(lcb_cmdsubdoc_destroy(cmd), "destroy SUBDOC command");
+        check(lcb_subdocspecs_destroy(specs), "destroy SUBDOC operations");
+        lcb_wait(instance, LCB_WAIT_DEFAULT);
+        check(results.status, "status of SUBDOC operation");
+        std::cout << "XATTR \"" << path << "\": " << results.entries[0].value << "\n";
+    }
+
     lcb_destroy(instance);
 }
 
