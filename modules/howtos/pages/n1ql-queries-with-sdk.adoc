@@ -38,6 +38,9 @@ include::devguide:example$c/query-placeholders.cc[tag=placeholder,indent=0]
 The result for each query is JSON and as a result queries will function the same regardless whether they are executed using the _cbq_ shell, an SDK, or using the  REST API directly.
 Nevertheless, the result format recieved using an SDK may be different than that received using the `cbq` or the REST API.
 
+If a query fails, `lcb_respquery_status()` returns an error, such as `LCB_ERR_PARSING_FAILURE` or `LCB_ERR_PLANNING_FAILURE`.
+For what each error means, see xref:ref:error-codes.adoc[].
+
 == Query Options
 
 .Available Query options
