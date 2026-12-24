@@ -523,4 +523,23 @@ a quote or backslash) and then encapsulating it in backticks (`pass:c[`path`]`).
 NOTE: Currently, paths cannot exceed 1024 characters, and cannot be more than 32 levels deep.
 
 
-include::6.6@sdk:shared:partial$sdk-xattr-overview.adoc[tag=extended_attributes]
+include::{version-common}@sdk:shared:partial$sdk-xattr-overview.adoc[tag=extended_attributes]
+
+To work with an XATTR, set the `LCB_SUBDOCSPECS_F_XATTRPATH` flag on the operation.
+The following example stores the name of a reviewer in an XATTR named `audit`, and creates the XATTR if it does not exist:
+
+.Write an XATTR
+[source,c]
+----
+include::devguide:example$c/subdoc-updating.cc[tag=xattr-write,indent=0]
+----
+
+To read the XATTR, set the `LCB_SUBDOCSPECS_F_XATTRPATH` flag on the lookup:
+
+.Read an XATTR
+[source,c]
+----
+include::devguide:example$c/subdoc-updating.cc[tag=xattr-read,indent=0]
+----
+
+See the {lcb_doc_src_link}/modules/devguide/examples/c/subdoc-updating.cc[code sample^] for use in context.
