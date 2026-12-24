@@ -31,7 +31,8 @@ include::{version-common}@sdk:shared:partial$cas.adoc[tag=locking]
 
 The handler will unlock the item implicitly via modifying the item with the correct CAS.
 
-If the item has already been locked, the server will respond with CasMismatch which means that the operation could not be executed temporarily, but may succeed later on.
+If the item is already locked, the SDK retries a _get-and-lock_, or a mutation or _unlock_ without the correct CAS, until the lock is released or the operation times out.
+If it times out, the status is `LCB_ERR_DOCUMENT_LOCKED`.
 
 
 == APIs and Additional Information
