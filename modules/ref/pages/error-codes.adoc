@@ -8,6 +8,92 @@
 
 include::{version-common}@sdk:shared:partial$error-ref.adoc[tag=intro]
 
+[#c-sdk-error-names]
+== C SDK Error Names and Numbers
+
+The C SDK reports each error with its own name and number, for example `LCB_ERR_CAS_MISMATCH (209)`.
+The descriptions on this page use the names and numbers in the error list shared by the Couchbase SDKs.
+Use the following table to find the description for a C SDK error:
+
+[cols="1,4,4"]
+|====
+|Number |C SDK Error |Description
+
+|201 |`LCB_ERR_TIMEOUT` |<<1-timeout,# 1 Timeout>>
+|202 |`LCB_ERR_REQUEST_CANCELED` |<<2-requestcanceled,# 2 RequestCanceled>>
+|203 |`LCB_ERR_INVALID_ARGUMENT` |<<3-invalidargument,# 3 InvalidArgument>>
+|204 |`LCB_ERR_SERVICE_NOT_AVAILABLE` |<<4-servicenotavailable,# 4 ServiceNotAvailable>>
+|205 |`LCB_ERR_INTERNAL_SERVER_FAILURE` |<<5-internalserverfailure,# 5 InternalServerFailure>>
+|206 |`LCB_ERR_AUTHENTICATION_FAILURE` |<<6-authenticationfailure,# 6 AuthenticationFailure>>
+|207 |`LCB_ERR_TEMPORARY_FAILURE` |<<7-temporaryfailure,# 7 TemporaryFailure>>
+|208 |`LCB_ERR_PARSING_FAILURE` |<<8-parsingfailure,# 8 ParsingFailure>>
+|209 |`LCB_ERR_CAS_MISMATCH` |<<9-casmismatch,# 9 CasMismatch>>
+|210 |`LCB_ERR_BUCKET_NOT_FOUND` |<<10-bucketnotfound,# 10 BucketNotFound>>
+|211 |`LCB_ERR_COLLECTION_NOT_FOUND` |<<11-collectionnotfound,# 11 CollectionNotFound>>
+|212 |`LCB_ERR_ENCODING_FAILURE` |<<19-encodingfailure,# 19 EncodingFailure>>
+|213 |`LCB_ERR_DECODING_FAILURE` |<<20-decodingfailure,# 20 DecodingFailure>>
+|214 |`LCB_ERR_UNSUPPORTED_OPERATION` |<<12-unsupportedoperation,# 12 UnsupportedOperation>>
+|215 |`LCB_ERR_AMBIGUOUS_TIMEOUT` |<<13-ambiguoustimeout,# 13 AmbiguousTimeout>>
+|216 |`LCB_ERR_UNAMBIGUOUS_TIMEOUT` |<<14-unambiguoustimeout,# 14 UnambiguousTimeout>>
+|217 |`LCB_ERR_SCOPE_NOT_FOUND` |<<16-scopenotfound,# 16 ScopeNotFound>>
+|218 |`LCB_ERR_INDEX_NOT_FOUND` |<<17-indexnotfound,# 17 IndexNotFound>>
+|219 |`LCB_ERR_INDEX_EXISTS` |<<18-indexexists,# 18 IndexExists>>
+|220 |`LCB_ERR_RATE_LIMITED` |The service rate limited the caller for exceeding a rate threshold.
+|221 |`LCB_ERR_QUOTA_LIMITED` |The service limited the caller for exceeding a quota threshold.
+|301 |`LCB_ERR_DOCUMENT_NOT_FOUND` |<<101-documentnotfound,# 101 DocumentNotFound>>
+|302 |`LCB_ERR_DOCUMENT_UNRETRIEVABLE` |<<102-documentunretrievable,# 102 DocumentUnretrievable>>
+|303 |`LCB_ERR_DOCUMENT_LOCKED` |<<103-documentlocked,# 103 DocumentLocked>>
+|304 |`LCB_ERR_VALUE_TOO_LARGE` |<<104-valuetoolarge,# 104 ValueTooLarge>>
+|305 |`LCB_ERR_DOCUMENT_EXISTS` |<<105-documentexists,# 105 DocumentExists>>
+|306 |`LCB_ERR_VALUE_NOT_JSON` |The value is not JSON.
+|307 |`LCB_ERR_DURABILITY_LEVEL_NOT_AVAILABLE` |<<107-durabilitylevelnotavailable,# 107 DurabilityLevelNotAvailable>>
+|308 |`LCB_ERR_DURABILITY_IMPOSSIBLE` |<<108-durabilityimpossible,# 108 DurabilityImpossible>>
+|309 |`LCB_ERR_DURABILITY_AMBIGUOUS` |<<109-durabilityambiguous,# 109 DurabilityAmbiguous>>
+|310 |`LCB_ERR_DURABLE_WRITE_IN_PROGRESS` |<<110-durablewriteinprogress,# 110 DurableWriteInProgress>>
+|311 |`LCB_ERR_DURABLE_WRITE_RE_COMMIT_IN_PROGRESS` |<<111-durablewriterecommitinprogress,# 111 DurableWriteReCommitInProgress>>
+|312 |`LCB_ERR_MUTATION_LOST` |The mutation was lost.
+|313 |`LCB_ERR_SUBDOC_PATH_NOT_FOUND` |<<113-pathnotfound,# 113 PathNotFound>>
+|314 |`LCB_ERR_SUBDOC_PATH_MISMATCH` |<<114-pathmismatch,# 114 PathMismatch>>
+|315 |`LCB_ERR_SUBDOC_PATH_INVALID` |<<115-pathinvalid,# 115 PathInvalid>>
+|316 |`LCB_ERR_SUBDOC_PATH_TOO_BIG` |<<116-pathtoobig,# 116 PathTooBig>>
+|317 |`LCB_ERR_SUBDOC_PATH_TOO_DEEP` |<<117-pathtoodeep,# 117 PathTooDeep>>
+|318 |`LCB_ERR_SUBDOC_VALUE_TOO_DEEP` |<<118-valuetoodeep,# 118 ValueTooDeep>>
+|319 |`LCB_ERR_SUBDOC_VALUE_INVALID` |<<119-valueinvalid,# 119 ValueInvalid>>
+|320 |`LCB_ERR_SUBDOC_DOCUMENT_NOT_JSON` |<<120-documentnotjson,# 120 DocumentNotJson>>
+|321 |`LCB_ERR_SUBDOC_NUMBER_TOO_BIG` |<<121-numbertoobig,# 121 NumberTooBig>>
+|322 |`LCB_ERR_SUBDOC_DELTA_INVALID` |<<122-deltainvalid,# 122 DeltaInvalid>>
+|323 |`LCB_ERR_SUBDOC_PATH_EXISTS` |<<123-pathexists,# 123 PathExists>>
+|324 |`LCB_ERR_SUBDOC_XATTR_UNKNOWN_MACRO` |<<124-xattrunknownmacro,# 124 XattrUnknownMacro>>
+|325 |`LCB_ERR_SUBDOC_XATTR_INVALID_FLAG_COMBO` |Sub-Document: the combination of extended attribute (XATTR) flags is invalid.
+|326 |`LCB_ERR_SUBDOC_XATTR_INVALID_KEY_COMBO` |<<126-xattrinvalidkeycombo,# 126 XattrInvalidKeyCombo>>
+|327 |`LCB_ERR_SUBDOC_XATTR_UNKNOWN_VIRTUAL_ATTRIBUTE` |<<127-xattrunknownvirtualattribute,# 127 XattrUnknownVirtualAttribute>>
+|328 |`LCB_ERR_SUBDOC_XATTR_CANNOT_MODIFY_VIRTUAL_ATTRIBUTE` |<<128-xattrcannotmodifyvirtualattribute,# 128 XattrCannotModifyVirtualAttribute>>
+|329 |`LCB_ERR_SUBDOC_XATTR_INVALID_ORDER` |Sub-Document: the extended attribute (XATTR) order is invalid.
+|330 |`LCB_ERR_DOCUMENT_NOT_LOCKED` |The document is not locked.
+|401 |`LCB_ERR_PLANNING_FAILURE` |<<201-planningfailure,# 201 PlanningFailure>>
+|402 |`LCB_ERR_INDEX_FAILURE` |<<202-indexfailure,# 202 IndexFailure>>
+|403 |`LCB_ERR_PREPARED_STATEMENT_FAILURE` |<<203-preparedstatementfailure,# 203 PreparedStatementFailure>>
+|404 |`LCB_ERR_KEYSPACE_NOT_FOUND` |The keyspace is not found because the collection or bucket does not exist.
+|405 |`LCB_ERR_DML_FAILURE` |The Data Service returned an error during the execution of a DML statement.
+|501 |`LCB_ERR_COMPILATION_FAILED` |<<301-compilationfailure,# 301 CompilationFailure>>
+|502 |`LCB_ERR_JOB_QUEUE_FULL` |<<302-jobqueuefull,# 302 JobQueueFull>>
+|503 |`LCB_ERR_DATASET_NOT_FOUND` |<<303-datasetnotfound,# 303 DatasetNotFound>>
+|504 |`LCB_ERR_DATAVERSE_NOT_FOUND` |<<304-dataversenotfound,# 304 DataverseNotFound>>
+|505 |`LCB_ERR_DATASET_EXISTS` |<<305-datasetexists,# 305 DatasetExists>>
+|506 |`LCB_ERR_DATAVERSE_EXISTS` |<<306-dataverseexists,# 306 DataverseExists>>
+|507 |`LCB_ERR_ANALYTICS_LINK_NOT_FOUND` |<<307-linknotfound,# 307 LinkNotFound>>
+|701 |`LCB_ERR_VIEW_NOT_FOUND` |<<501-viewnotfound,# 501 ViewNotFound>>
+|702 |`LCB_ERR_DESIGN_DOCUMENT_NOT_FOUND` |<<502-designdocumentnotfound,# 502 DesignDocumentNotFound>>
+|801 |`LCB_ERR_COLLECTION_ALREADY_EXISTS` |<<601-collectionexists,# 601 CollectionExists>>
+|802 |`LCB_ERR_SCOPE_EXISTS` |<<602-scopeexists,# 602 ScopeExists>>
+|803 |`LCB_ERR_USER_NOT_FOUND` |<<603-usernotfound,# 603 UserNotFound>>
+|804 |`LCB_ERR_GROUP_NOT_FOUND` |<<604-groupnotfound,# 604 GroupNotFound>>
+|805 |`LCB_ERR_BUCKET_ALREADY_EXISTS` |<<605-bucketexists,# 605 BucketExists>>
+|====
+
+For the errors numbered from 1000, which are specific to the C SDK, see {lcb_src_link}/include/libcouchbase/error.h[`error.h`] in the SDK source.
+
+
 == Shared Error Definitions 
 
 include::{version-common}@sdk:shared:partial$error-ref.adoc[tag=shared]

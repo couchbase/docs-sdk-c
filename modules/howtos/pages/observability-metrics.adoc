@@ -36,27 +36,27 @@ A possible report looks like this (prettified for better readability):
    "meta":{
       "emit_interval_s":10
    },
-   "query":{
-      "127.0.0.1":{
-         "total_count":9411,
-         "percentiles_us":{
-            "50.0":544.767,
-            "90.0":905.215,
-            "99.0":1589.247,
-            "99.9":4095.999,
-            "100.0":100663.295
-         }
-      }
-   },
-   "kv":{
-      "127.0.0.1":{
-         "total_count":9414,
-         "percentiles_us":{
-            "50.0":155.647,
-            "90.0":274.431,
-            "99.0":544.767,
-            "99.9":1867.775,
-            "100.0":574619.647
+   "operations":{
+      "kv":{
+         "get":{
+            "total_count":9414,
+            "percentiles_us":{
+               "50.0":155647,
+               "90.0":274431,
+               "99.0":544767,
+               "99.9":1867775,
+               "100.0":574619647
+            }
+         },
+         "upsert":{
+            "total_count":3127,
+            "percentiles_us":{
+               "50.0":180223,
+               "90.0":301055,
+               "99.0":602111,
+               "99.9":1998847,
+               "100.0":8912895
+            }
          }
       }
    }
@@ -65,8 +65,11 @@ A possible report looks like this (prettified for better readability):
 
 Each report contains one object for each service that got used, with each operation called on that service listed.
 
-For each operation, a total amount of recorded requests is reported, as well as percentiles from a histogram in microseconds.
-The meta section on top contains information such as the emit interval in seconds so tooling can later calculate numbers like requests per second.
+For each operation, a total amount of recorded requests is reported, as well as percentiles from a histogram.
+The values under `percentiles_us` are in nanoseconds.
+For the Query and Analytics services, the operation name is an empty string.
+For the Search Service, the operation name is the index name, and for the Views Service, the design document and view name.
+The `meta` section contains the emit interval in seconds, so tooling can later calculate numbers like requests per second.
 
 
 == Custom Metrics Reporting

@@ -245,13 +245,12 @@ To install development files and command line tools on Mac OS, follow the instru
 [#install-windows]
 == Windows Installation
 
-Windows binary packages can be found as downloads for each version listed below.
+Windows binary packages for each version are available to download from the xref:project-docs:sdk-release-notes.adoc#latest-release[release notes page].
 Included are the header files, release and debug variants of the DLLs and import libraries, and release and debug variants of the command line tools.
 Note that the C SDK does not have any preferred installation path, and it is up to you to determine where to place ``libcouchbase.dll``.
 
 Be sure to select the proper package for the compiler and architecture your application is using.
-Binaries are linked from the release notes page for each libcouchbase release --
-we strongly recommend xref:project-docs:sdk-release-notes.adoc#latest-release[downloading the latest release].
+We strongly recommend downloading the latest release.
 
 [NOTE]
 ====

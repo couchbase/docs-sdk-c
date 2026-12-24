@@ -228,12 +228,92 @@ main()
     }
 
     {
+        SubdocResults results;
+
+        // tag::array-replace[]
+        lcb_SUBDOCSPECS *specs = nullptr;
+        check(lcb_subdocspecs_create(&specs, 1), "create SUBDOC operations container");
+        std::string path{"array[0]"};
+        std::string value{"10"};
+        check(lcb_subdocspecs_replace(specs, 0, 0, path.c_str(), path.size(), value.c_str(),
+                        value.size()),
+                "create REPLACE operation");
+        // end::array-replace[]
+
+        lcb_CMDSUBDOC *cmd = nullptr;
+        check(lcb_cmdsubdoc_create(&cmd), "create SUBDOC command");
+        check(lcb_cmdsubdoc_key(cmd, key.c_str(), key.size()), "assign ID to SUBDOC command");
+        check(lcb_cmdsubdoc_specs(cmd, specs), "assign operations to SUBDOC command");
+        check(lcb_subdoc(instance, &results, cmd), "schedule SUBDOC command");
+        check(lcb_cmdsubdoc_destroy(cmd), "destroy SUBDOC command");
+        check(lcb_subdocspecs_destroy(specs), "destroy SUBDOC operations");
+
+        lcb_wait(instance, LCB_WAIT_DEFAULT);
+
+        std::cout << "Replace of path \"" << path << "\": "
+                  << lcb_strerror_short(results.entries[0].status) << "\n";
+    }
+
+    {
         lcb_CMDGET *cmd = nullptr;
         check(lcb_cmdget_create(&cmd), "create GET command");
         check(lcb_cmdget_key(cmd, key.c_str(), key.size()), "assign ID for GET command");
         check(lcb_get(instance, nullptr, cmd), "schedule GET command");
         check(lcb_cmdget_destroy(cmd), "destroy GET command");
         lcb_wait(instance, LCB_WAIT_DEFAULT);
+    }
+
+    {
+        // tag::xattr-write[]
+        std::string path{"audit.reviewed_by"};
+        std::string value{R"("jsmith")"}; // the value is JSON, so the string has quotes
+
+        lcb_SUBDOCSPECS *specs = nullptr;
+        check(lcb_subdocspecs_create(&specs, 1), "create SUBDOC operations container");
+        check(lcb_subdocspecs_dict_upsert(specs, 0,
+                        LCB_SUBDOCSPECS_F_XATTRPATH | LCB_SUBDOCSPECS_F_MKINTERMEDIATES,
+                        path.c_str(), path.size(), value.c_str(), value.size()),
+                "create DICT_UPSERT operation");
+        // end::xattr-write[]
+
+        SubdocResults results;
+        lcb_CMDSUBDOC *cmd = nullptr;
+        check(lcb_cmdsubdoc_create(&cmd), "create SUBDOC command");
+        check(lcb_cmdsubdoc_key(cmd, key.c_str(), key.size()), "assign ID to SUBDOC command");
+        check(lcb_cmdsubdoc_specs(cmd, specs), "assign operations to SUBDOC command");
+        check(lcb_subdoc(instance, &results, cmd), "schedule SUBDOC command");
+        check(lcb_cmdsubdoc_destroy(cmd), "destroy SUBDOC command");
+        check(lcb_subdocspecs_destroy(specs), "destroy SUBDOC operations");
+        lcb_wait(instance, LCB_WAIT_DEFAULT);
+        check(results.status, "status of SUBDOC operation");
+    }
+
+    // A lookup response has the same accessors as a mutation response, so the
+    // same callback can collect its results
+    lcb_install_callback(instance, LCB_CALLBACK_SDLOOKUP,
+            reinterpret_cast<lcb_RESPCALLBACK>(sdmutate_callback));
+
+    {
+        // tag::xattr-read[]
+        std::string path{"audit.reviewed_by"};
+
+        lcb_SUBDOCSPECS *specs = nullptr;
+        check(lcb_subdocspecs_create(&specs, 1), "create SUBDOC operations container");
+        check(lcb_subdocspecs_get(specs, 0, LCB_SUBDOCSPECS_F_XATTRPATH, path.c_str(), path.size()),
+                "create SUBDOC-GET operation");
+        // end::xattr-read[]
+
+        SubdocResults results;
+        lcb_CMDSUBDOC *cmd = nullptr;
+        check(lcb_cmdsubdoc_create(&cmd), "create SUBDOC command");
+        check(lcb_cmdsubdoc_key(cmd, key.c_str(), key.size()), "assign ID to SUBDOC command");
+        check(lcb_cmdsubdoc_specs(cmd, specs), "assign operations to SUBDOC command");
+        check(lcb_subdoc(instance, &results, cmd), "schedule SUBDOC command");
+        check(lcb_cmdsubdoc_destroy(cmd), "destroy SUBDOC command");
+        check(lcb_subdocspecs_destroy(specs), "destroy SUBDOC operations");
+        lcb_wait(instance, LCB_WAIT_DEFAULT);
+        check(results.status, "status of SUBDOC operation");
+        std::cout << "XATTR \"" << path << "\": " << results.entries[0].value << "\n";
     }
 
     lcb_destroy(instance);
@@ -248,4 +328,5 @@ main()
 // Document content is: {"name":"john", "array":[100,2,3,4,42], "email":"john@example.com","description":"just a dev"}
 // Upsert with deep path "some.deep.path" fails: LCB_ERR_SUBDOC_PATH_NOT_FOUND (313)
 // Upsert with deep path "some.deep.path" and flags: LCB_SUCCESS (0)
-// Document content is: {"name":"john", "array":[100,2,3,4,42], "email":"john@example.com","description":"just a dev","some":{"deep":{"path":true}}}
+// Replace of path "array[0]": LCB_SUCCESS (0)
+// Document content is: {"name":"john", "array":[10,2,3,4,42], "email":"john@example.com","description":"just a dev","some":{"deep":{"path":true}}}

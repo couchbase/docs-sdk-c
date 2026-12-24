@@ -22,7 +22,7 @@
 .Managing Couchbase
 * xref:howtos:managing-connections.adoc[Managing Connections]
 ** xref:howtos:sdk-authentication.adoc[Authentication]
-** xref:howtos:troubleshooting-cloud-connections.adoc[Troubleshooting Cloud Connections]
+** xref:howtos:troubleshooting-cloud-connections.adoc[Troubleshooting Connections]
 * xref:howtos:provisioning-cluster-resources.adoc[Provisioning Cluster Resources]
 // ** xref:howtos:sdk-user-management-example.adoc[User Management]
 
@@ -55,7 +55,7 @@
 ** xref:concept-docs:analytics-for-sdk-users.adoc[Analytics]
 ** xref:concept-docs:understanding-views.adoc[Map Reduce Views]
 ** xref:concept-docs:n1ql-query.adoc[Query]
-** xref:concept-docs:full-text-search-overview.adoc[Search]
+** xref:concept-docs:full-text-search-overview.adoc[Full-Text Search]
 * xref:concept-docs:sdk-user-management-overview.adoc[User Management]
 ** xref:concept-docs:certificate-based-authentication.adoc[Cert Auth]
 ** xref:concept-docs:rbac.adoc[RBAC]

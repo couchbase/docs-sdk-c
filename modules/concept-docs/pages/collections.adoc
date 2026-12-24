@@ -6,3 +6,5 @@
 
 Please see the xref:{version-common}@server:learn:data/scopes-and-collections.adoc[Collections Overview documents] in the Server docs.
 
+To use a named collection, set it on each key-value operation, with a function such as `lcb_cmdget_collection()` or `lcb_cmdstore_collection()`.
+For the full list, see the {lcb_api_link}/couchbase_8h.html[API reference].

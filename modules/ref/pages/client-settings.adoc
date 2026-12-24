@@ -136,6 +136,51 @@ std::string connection_string { "couchbase://localhost?query_timeout=5.2" };
 
 === Timeout Options Reference
 
+Name: *Total Bootstrap Timeout*::
+Connection String Option: `config_total_timeout`
+Enumeration Symbol: `LCB_CNTL_CONFIGURATION_TIMEOUT`
++
+Default: `5.0` (5000 milliseconds)
++
+The total time for the SDK to connect and get the first cluster configuration.
+The SDK tries each node in turn.
+Connecting fails when every node has failed, or when the time runs out.
++
+[source,c++]
+----
+// all examples below set the total bootstrap timeout to 10 seconds
+
+std::string connection_string { "couchbase://localhost?config_total_timeout=10.0" };
+lcb_createopts_connstr(create_options, connection_string.c_str(), connection_string.size());
+
+lcb_cntl_string(instance, "config_total_timeout", "10.0");
+
+std::uint32_t timeout = 10000000; // in microseconds
+lcb_cntl_setu32(instance, LCB_CNTL_CONFIGURATION_TIMEOUT, timeout);
+----
+
+Name: *Per-Node Bootstrap Timeout*::
+Connection String Option: `config_node_timeout`
+Enumeration Symbol: `LCB_CNTL_CONFIG_NODE_TIMEOUT`
++
+Default: `2.0` (2000 milliseconds)
++
+The time to wait for each node, within the total bootstrap timeout.
+Set it lower than `config_total_timeout`, so that the SDK has time to try another node.
++
+[source,c++]
+----
+// all examples below set the per-node timeout to 4.5 seconds
+
+std::string connection_string { "couchbase://localhost?config_node_timeout=4.5" };
+lcb_createopts_connstr(create_options, connection_string.c_str(), connection_string.size());
+
+lcb_cntl_string(instance, "config_node_timeout", "4.5");
+
+std::uint32_t timeout = 4500000; // in microseconds
+lcb_cntl_setu32(instance, LCB_CNTL_CONFIG_NODE_TIMEOUT, timeout);
+----
+
 Name: *Key-Value Timeout*::
 Connection String Option: `operation_timeout`
 Enumeration Symbol: `LCB_CNTL_OP_TIMEOUT`
