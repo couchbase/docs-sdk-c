@@ -94,8 +94,9 @@ include::{cb_server_version}@sdk:shared:partial$documents.adoc[tag=counters1]
 ----
 //  java example:
 String counterDocId = "counter-doc";
-// Increment by 1, creating doc if needed
-collection.binary().increment(counterDocId);
+// Increment by 1, or create the document with the value 1 if it doesn't exist
+collection.binary().increment(counterDocId,
+IncrementOptions.incrementOptions().initial(1));
 // Decrement by 1
 collection.binary().decrement(counterDocId);
 // Decrement by 5
