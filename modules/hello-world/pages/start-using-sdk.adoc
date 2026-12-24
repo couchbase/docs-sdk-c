@@ -35,7 +35,7 @@ lcb_createopts_connstr(create_options, argv[1], strlen(argv[1]));
 lcb_createopts_credentials(create_options, argv[2], strlen(argv[2]), argv[3], strlen(argv[3]));
 ----
 
-If you are connecting to Couchbase Cloud rather than a local Couchbase Server, see the <<cloud-connections, Cloud section>>, below.
+If you are connecting to Couchbase Capella rather than a local Couchbase Server, see the <<cloud-connections, Cloud section>>, below.
 
 Couchbase uses xref:{version-common}@server:learn:security/roles.adoc[Role Based Access Control (RBAC)] to control access to resources.
 Here we will use the _Full Admin_ role created during installation of the Couchbase Data Platform.
@@ -72,6 +72,7 @@ rc = lcb_open(instance, name, strlen(name)),
 ----
 
 If you installed the travel sample data bucket, substitute _travel-sample_ for _bucket-name_.
+To create your own bucket, scopes, and collections, see xref:{version-server}@server:manage:manage-buckets/create-bucket.adoc[Create a Bucket] and xref:{version-server}@server:manage:manage-scopes-and-collections/manage-scopes-and-collections.adoc[Manage Scopes and Collections].
 
 The 3.x SDKs support full integration with the xref:concept-docs:collections.adoc[Collections] feature introduced in Couchbase Server 7.0. 
 This includes complete support of Collections, allowing Documents to be grouped by purpose or theme, according to a specified _Scope_. 
@@ -142,7 +143,36 @@ A named or default xref:{version-common}@server:learn:data/scopes-and-collection
 
 == Cloud Connections
 
-For developing on Couchbase Cloud, if you are not working from the same _Availability Zone_, refer to the following:
+To connect to Couchbase Capella, use your cluster's xref:cloud:get-started:connect.adoc[connection string], which starts with `couchbases://`, and the username and password of its cluster access credentials.
+Your IP address must be in the cluster's list of allowed IP addresses.
+
+Replace the connection string, username, and password in this sample with your own:
+
+[source,c]
+----
+const char *connstr = "couchbases://cb.<your-endpoint>.cloud.couchbase.com";
+const char *username = "username";
+const char *password = "Password!123";
+
+lcb_CREATEOPTS *create_options = NULL;
+lcb_createopts_create(&create_options, LCB_TYPE_CLUSTER);
+lcb_createopts_connstr(create_options, connstr, strlen(connstr));
+lcb_createopts_credentials(create_options, username, strlen(username), password, strlen(password));
+
+lcb_INSTANCE *instance;
+lcb_STATUS rc = lcb_create(&instance, create_options); /* check rc after each call */
+lcb_createopts_destroy(create_options);
+rc = lcb_connect(instance);
+rc = lcb_wait(instance, LCB_WAIT_DEFAULT);
+rc = lcb_get_bootstrap_status(instance);
+----
+
+The certificate for connecting to a Capella cluster is included in the SDK.
+
+This sample takes the place of the first two in <<hello-couchbase,Hello Couchbase>>.
+Continue there from opening a bucket.
+
+For developing on Couchbase Capella, if you are not working from the same _Availability Zone_, refer to the following:
 
 * Notes on xref:ref:client-settings.adoc#constrained-network-environments[Constrained Network Environments],
 * xref:project-docs:compatibility.adoc#network-requirements[Network Requirements],

@@ -114,6 +114,8 @@ We offer xref:howtos:collecting-information-and-logging.adoc[recommendations and
 
 === Error Code API Reference
 
+For a list of errors and their causes, see xref:ref:error-codes.adoc[].
+
 The {lcb_api_link}/group__lcb-error-codes.html[Error Codes] section of the API reference documentation is a good starting point to read about the various error codes and related functions.
 
 However, the {lcb_src_link}/include/libcouchbase/error.h[libcouchbase error header file] is the definitive source which declares all error codes that can be returned and all related utility functions that can be used to obtain additional context.
