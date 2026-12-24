@@ -139,6 +139,8 @@ rc = lcb_wait(instance);
 This code shows how you would use a named collection and scope. 
 A named or default xref:{version-common}@server:learn:data/scopes-and-collections.adoc[collection] will provide the same functionality as bucket-level operations did in previous versions of Couchbase Server.
 
+include::{version-common}@sdk:shared:partial$start-using-sdk.adoc[tag=collection-limits]
+
 
 == Cloud Connections
 
