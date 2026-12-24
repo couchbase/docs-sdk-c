@@ -17,7 +17,7 @@ When a primary index is defined you can issue non-covered queries on the bucket 
 
 [source,c]
 ----
-include::devguide:example$c/query-criteria.cc[tag=query]
+include::devguide:example$c/query-criteria.cc[tag=query,indent=0]
 ----
 
 == Queries & Placeholders
@@ -29,7 +29,7 @@ Note that both parameters and options are optional.
 
 [source,c]
 ----
-include::devguide:example$c/query-placeholders.cc[tag=placeholder]
+include::devguide:example$c/query-placeholders.cc[tag=placeholder,indent=0]
 ----
 
 

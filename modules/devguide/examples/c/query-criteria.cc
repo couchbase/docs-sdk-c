@@ -89,7 +89,7 @@ main(int, char **)
     // tag::query[]
     std::string statement =
             "SELECT airportname, city, country FROM `" + bucket_name
-                    + R"(` WHERE type="airport" AND city="New York")";
+                    + R"(`.inventory.airport WHERE city="New York")";
 
     lcb_CMDQUERY *cmd = nullptr;
     check(lcb_cmdquery_create(&cmd), "create QUERY command");
