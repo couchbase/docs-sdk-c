@@ -19,7 +19,7 @@ Do not turn off this setting for _every_ query to Server 6.0 and earlier, since 
 
 [source,c]
 ----
-lcb_cmdquery_adhoc(cmd, 0)
+include::devguide:example$c/query-placeholders.cc[tag=placeholder,indent=0]
 ----
 
 
