@@ -256,7 +256,7 @@ The next step is to enable encryption and pass it the path to the certificate fi
 
 [source,c++]
 ----
-const char *connection_string = "couchbases://localhost?certpath=/path/to/cluster.cert";
+const char *connection_string = "couchbases://localhost?truststorepath=/path/to/cluster.cert";
 lcb_CREATEOPTS *options = NULL;
 lcb_createopts_create(&options, LCB_TYPE_CLUSTER);
 lcb_createopts_connstr(options, connection_string, strlen(connection_string));
