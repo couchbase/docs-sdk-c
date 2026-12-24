@@ -59,24 +59,6 @@ var result = await collection.Get("document-key",
 var content = result.ContentAs<string>();
 ----
 
-
-== Removing
-
-When removing a document, you will have the same concern for durability as with any additive modification to the Bucket:
-
-Remove (with options)
-[source,csharp]
-----
-var result = await collection.Remove("document-key",
-    new RemoveOptions
-    {
-        Cas = 12345,
-        PersistTo = PersistTo.One,
-        ReplicateTo = ReplicateTo.One,
-        Timeout = TimeSpan.FromSeconds(5)
-    }
-);
-----
 ////
 
 Here is a simple upsert operation, which will insert the document if it does not exist, or replace it if it does.
@@ -172,7 +154,27 @@ In Couchbase Server releases before 6.5, Durability was set with these two optio
 Couchbase Data Platform 6.5 refines these two options, with xref:6.5@server:learn:data/durability.adoc[Synchronous Replication] -- although they remain essentially the same in use -- see xref:#durability[Durability, below].
 ////
 
+== Removing
 
+To remove a document, create a command with `lcb_cmdremove_create`, set the document's key, and schedule it with `lcb_remove`:
+
+[source,c]
+----
+include::example$insert-upsert.cc[tag=remove]
+----
+
+The result arrives in the callback installed for `LCB_CALLBACK_REMOVE`.
+If there is no document with that key, the status is `LCB_ERR_DOCUMENT_NOT_FOUND`:
+
+[source,c]
+----
+include::example$insert-upsert.cc[tag=remove-callback]
+----
+
+See the {lcb_doc_src_link}/modules/howtos/examples/insert-upsert.cc[code sample^] for use in context.
+
+To remove the document only if it has not changed since you last fetched it, set its CAS value with `lcb_cmdremove_cas`.
+If the document has changed, the status is `LCB_ERR_CAS_MISMATCH`.
 
 == Durability
 Writes in Couchbase are written to a single node, and from there the Couchbase Server will take care of sending that mutation to any configured replicas.

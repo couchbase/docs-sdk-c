@@ -66,6 +66,24 @@ static void get_callback(lcb_INSTANCE *instance, int cbtype, const lcb_RESPGET *
 }
 // end::retrieve[]
 
+// tag::remove-callback[]
+static void remove_callback(lcb_INSTANCE *, int cbtype, const lcb_RESPREMOVE *resp)
+{
+    lcb_STATUS rc = lcb_respremove_status(resp);
+    std::cerr << "=== " << lcb_strcbtype(cbtype) << " ===\n";
+    if (rc == LCB_SUCCESS) {
+        const char *key;
+        size_t nkey;
+        lcb_respremove_key(resp, &key, &nkey);
+        std::cerr << "KEY: " << std::string(key, nkey) << "\n";
+    } else if (rc == LCB_ERR_DOCUMENT_NOT_FOUND) {
+        std::cerr << "The document does not exist\n";
+    } else {
+        die(lcb_strcbtype(cbtype), rc);
+    }
+}
+// end::remove-callback[]
+
 int main(int, char **)
 {
     lcb_STATUS err;
@@ -103,6 +121,7 @@ int main(int, char **)
     /* Assign the handlers to be called for the operation types */
     lcb_install_callback(instance, LCB_CALLBACK_GET, reinterpret_cast<lcb_RESPCALLBACK>(get_callback));
     lcb_install_callback(instance, LCB_CALLBACK_STORE, reinterpret_cast<lcb_RESPCALLBACK>(store_callback));
+    lcb_install_callback(instance, LCB_CALLBACK_REMOVE, reinterpret_cast<lcb_RESPCALLBACK>(remove_callback));
 
     std::string key("key");
     std::string value("value");
@@ -120,6 +139,21 @@ int main(int, char **)
         }
         lcb_wait(instance, LCB_WAIT_DEFAULT);
         // end::upsert[]
+    }
+
+    {
+        // tag::remove[]
+        lcb_CMDREMOVE *rcmd;
+        lcb_cmdremove_create(&rcmd);
+        lcb_cmdremove_key(rcmd, key.data(), key.size());
+
+        err = lcb_remove(instance, nullptr, rcmd);
+        lcb_cmdremove_destroy(rcmd);
+        if (err != LCB_SUCCESS) {
+            die("Couldn't schedule remove operation", err);
+        }
+        lcb_wait(instance, LCB_WAIT_DEFAULT);
+        // end::remove[]
     }
 
     {
