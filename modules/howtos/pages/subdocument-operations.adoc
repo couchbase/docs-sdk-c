@@ -484,8 +484,8 @@ The path `tags.sierra` is a mismatch, since `tags` is actually an array, while t
 * *Invalid path*: This means the path is invalid for the command.
 Certain commands such as _subdoc-array-insert_ expect array elements as their final component, while others such as _subdoc-upsert_ and _subdoc-insert_ expect dictionary (object) keys.
 
-If a Sub-Document command fails a top-level error is reported (_Multi Command Failure_), rather than an individual error code (e.g. _Path Not Found_).
-When receiving a top-level error code, you should traverse the results of the command to see which individual code failed.
+If a path in a Sub-Document command fails, the status of the command is still `LCB_SUCCESS`.
+To find the error, check the status of each path with `lcb_respsubdoc_result_status()`.
 
 == Path syntax
 
