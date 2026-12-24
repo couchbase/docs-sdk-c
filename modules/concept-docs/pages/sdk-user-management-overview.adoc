@@ -1,1 +1,60 @@
-include::{version-common}@sdk:pages:partial$user-management.adoc[]
+= User Management
+:nav-title: User Management
+:page-topic-type: concept
+:page-aliases: ROOT:sdk-user-management-overview.adoc
+
+[abstract]
+Create users, assign them roles, and remove them, by sending requests to the Couchbase Server REST API from the C SDK.
+
+To manage users from the C SDK, call `lcb_http()` with a command of type `LCB_HTTP_TYPE_MANAGEMENT`.
+The connection must use the credentials of a user with a role that can manage users, such as *Full Admin*.
+
+[#user-requests]
+== User Requests
+
+The path of each request names the user's domain and, for a single user, the username.
+The following paths are for local users.
+For external users, replace `local` with `external`.
+
+[cols="2,1,3"]
+|===
+| Task | Method | Path
+
+| Create or update a user
+| `PUT`
+| `/settings/rbac/users/local/<username>`
+
+| List the users in a domain
+| `GET`
+| `/settings/rbac/users/local`
+
+| Get a user
+| `GET`
+| `/settings/rbac/users/local/<username>`
+
+| Remove a user
+| `DELETE`
+| `/settings/rbac/users/local/<username>`
+|===
+
+To create or update a user, send a form-encoded body, with the content type `application/x-www-form-urlencoded`.
+It has the following fields:
+
+* `password` must be specified for a new local user, and is optional when you update a user.
+* `name` is the full name of the user.
+This is optional.
+* `roles` is a comma-separated list of the roles assigned to the user directly.
+A role on a bucket has the bucket name in square brackets: for example, `data_reader[travel-sample]`.
+To limit it to a scope or collection, add their names: for example, `data_reader[travel-sample:inventory:hotel]`.
+* `groups` is a comma-separated list of the user groups that the user belongs to.
+The user has all of the roles assigned to each group, and each group must already exist.
+This is optional.
+
+An update replaces the user's name, roles, and groups with those in the request.
+
+[#further-reading]
+== Further Reading
+
+* For a complete program that creates, lists, and removes a user, see the {lcb_src_link}/example/users/users.c[`users.c` example] in the SDK source.
+It assigns a role on a bucket named `default`, so change the name to one of your own buckets.
+* For all of the requests, including those for groups, see xref:{version-server}@server:rest-api:rbac.adoc[Role-Based Access Control] in the Server REST API reference.
