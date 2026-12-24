@@ -72,6 +72,7 @@ rc = lcb_open(instance, name, strlen(name)),
 ----
 
 If you installed the travel sample data bucket, substitute _travel-sample_ for _bucket-name_.
+To create your own bucket, scopes, and collections, see xref:{version-server}@server:manage:manage-buckets/create-bucket.adoc[Create a Bucket] and xref:{version-server}@server:manage:manage-scopes-and-collections/manage-scopes-and-collections.adoc[Manage Scopes and Collections].
 
 The 3.x SDKs support full integration with the xref:concept-docs:collections.adoc[Collections] feature introduced in Couchbase Server 7.0. 
 This includes complete support of Collections, allowing Documents to be grouped by purpose or theme, according to a specified _Scope_. 
