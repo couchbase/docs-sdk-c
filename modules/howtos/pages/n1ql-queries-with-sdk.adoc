@@ -257,7 +257,13 @@ As well as the {lcb_api_link}/group__lcb-n1ql-api.html[API docs], there are exam
 
 It is possible to query off the xref:{cb_server_version}@server:learn:data/scopes-and-collections.adoc[`Scope` level] _with Couchbase Server 7.0_,
 using the `lcb_cmdquery_scope_name()` method.
-It takes the statement as a required argument, and then allows additional options if needed.
+Set the scope name on the query command, and use the collection name alone in the statement.
+The instance must be connected to the bucket that contains the scope.
+
+[source,c]
+----
+include::devguide:example$c/query-criteria.cc[tag=query-scope,indent=0]
+----
 
 Usage details for this and `lcb_cmdquery_scope_qualifier()` can be found in the {lcb_api_link}/group__lcb-n1ql-api.html#gadcd89153027afd789e2d31e250424c48[API docs].
 

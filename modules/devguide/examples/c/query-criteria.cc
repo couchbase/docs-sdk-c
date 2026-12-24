@@ -107,6 +107,30 @@ main(int, char **)
     }
     std::cout << "\nMetadata:\n" << result.metadata << "\n";
 
+    result = {};
+    {
+        // tag::query-scope[]
+        std::string statement = "SELECT airportname, city FROM airport WHERE city=\"Reno\"";
+        std::string scope = "inventory";
+
+        lcb_CMDQUERY *cmd = nullptr;
+        check(lcb_cmdquery_create(&cmd), "create QUERY command");
+        check(lcb_cmdquery_statement(cmd, statement.c_str(), statement.size()),
+                "assign statement for QUERY command");
+        check(lcb_cmdquery_scope_name(cmd, scope.c_str(), scope.size()),
+                "assign scope for QUERY command");
+        check(lcb_cmdquery_callback(cmd, query_callback), "assign callback for QUERY command");
+        check(lcb_query(instance, &result, cmd), "schedule QUERY command");
+        check(lcb_cmdquery_destroy(cmd), "destroy QUERY command");
+        lcb_wait(instance, LCB_WAIT_DEFAULT);
+        // end::query-scope[]
+    }
+
+    std::cout << "\nScope-level query returned " << result.rows.size() << " rows\n";
+    for (const auto &row : result.rows) {
+        std::cout << row << "\n";
+    }
+
     lcb_destroy(instance);
 }
 
