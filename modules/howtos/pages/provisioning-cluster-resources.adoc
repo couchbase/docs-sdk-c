@@ -34,7 +34,9 @@ NOTE: When using a Couchbase version earlier than 6.5, you must create a valid B
 The `ClusterManager` interface may be used to create and delete buckets from the Couchbase cluster.
 It is instantiated through the `lcb_create()`  method -- see the bucket creation example {lcb_doc_src_link}/modules/devguide/examples/c/management-bucket-create.cc[here].
 
-And the {lcb_doc_src_link}/modules/devguide/examples/c/management-bucket-drop.cc[dropping bucket example].
+include::{version-common}@sdk:shared:partial$flush-info-pars.adoc[tag=after-creation]
+
+To drop a bucket, see the {lcb_doc_src_link}/modules/devguide/examples/c/management-bucket-drop.cc[dropping bucket example].
 
 
 ////
