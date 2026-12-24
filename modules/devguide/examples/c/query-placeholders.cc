@@ -65,7 +65,7 @@ query_city(lcb_INSTANCE *instance, const std::string &bucket_name, const std::st
     // tag::placeholder[]
     std::string statement =
             "SELECT airportname, city, country FROM `" + bucket_name
-                    + R"(` WHERE type="airport" AND city=$1)";
+                    + R"(`.inventory.airport WHERE city=$1)";
 
     lcb_CMDQUERY *cmd = nullptr;
     check(lcb_cmdquery_create(&cmd), "create QUERY command");
