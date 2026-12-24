@@ -22,7 +22,7 @@ include::6.6@sdk:shared:partial$cas.adoc[tag=performance]
 
 include::6.6@sdk:shared:partial$cas.adoc[tag=format]
 
-include::6.6@sdk:shared:partial$cas.adoc[tag=locking]
+include::{version-common}@sdk:shared:partial$cas.adoc[tag=locking]
 
 [source,c]
 ----
