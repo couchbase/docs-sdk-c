@@ -13,4 +13,12 @@ It is not available directly in LCB.
 If this is a requirement, we suggest considering a migration to the xref:cxx-sdk:hello-world:overview.adoc[{cpp}] SDK,
 which includes xref:cxx-sdk:howtos:encrypting-using-sdk.adoc[Field Level Encryption].
 
-Alternately, take a look at Capella Operational and self-managed Couchbase Server's xref:server:learn:security/native-encryption-at-rest-overview.adoc[Native Encryption at Rest] feature.
+[TIP]
+.Native Encryption at Rest
+====
+Couchbase Server Enterprise Edition 8.0 and later can encrypt the data it writes to disk, with no changes to your application.
+xref:server:learn:security/native-encryption-at-rest-overview.adoc[Encryption at rest] covers all data in non-ephemeral buckets, as well as logs, configuration data, and audit data.
+From Server 8.5, it also covers files that the Index, Query, Search, and Eventing Services write to disk, such as index data and temporary query files.
+
+Capella encrypts cluster storage at rest by default, and you can xref:cloud:security:cmek.adoc[manage the keys yourself].
+====

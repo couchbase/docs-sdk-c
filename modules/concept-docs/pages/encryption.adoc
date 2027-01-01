@@ -11,3 +11,13 @@ Field Level Encryption is normally carried out at a higher level than _libcouchb
 It is available in the LCB 'wrapper' SDKs: Node.js and Python.
 It will be available in a later release of the other LCB 'wrapper' SDKs, PHP.
 It will not be available in LCB. 
+
+[TIP]
+.Native Encryption at Rest
+====
+Couchbase Server Enterprise Edition 8.0 and later can encrypt the data it writes to disk, with no changes to your application.
+xref:server:learn:security/native-encryption-at-rest-overview.adoc[Encryption at rest] covers all data in non-ephemeral buckets, as well as logs, configuration data, and audit data.
+From Server 8.5, it also covers files that the Index, Query, Search, and Eventing Services write to disk, such as index data and temporary query files.
+
+Capella encrypts cluster storage at rest by default, and you can xref:cloud:security:cmek.adoc[manage the keys yourself].
+====
