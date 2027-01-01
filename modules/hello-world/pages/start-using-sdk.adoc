@@ -8,6 +8,13 @@
 It was used by older versions of the Node.js, PHP, and Python SDKs to communicate with the Couchbase Server.
 
 
+In this guide, you learn how to:
+
+* <<platform-support-and-installation,Install the SDK on Linux, macOS, or Windows>>.
+* <<hello-couchbase,Connect to a cluster and open a bucket>>.
+* <<hello-couchbase,Store a document in a collection, and get it back>>.
+* <<cloud-connections,Connect to Couchbase Capella>>.
+
 include::partial$installation.adoc[]
 
 
