@@ -1,4 +1,5 @@
 // tag::installation[]
+[#platform-support-and-installation]
 == Platform support and installation
 
 The Couchbase C SDK can be installed via apt or yum repositories on GNU/Linux; homebrew on Mac OS X; and <<install-windows,binary archives for Microsoft Windows>>.
